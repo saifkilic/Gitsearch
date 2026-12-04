@@ -1,30 +1,56 @@
-# GitSearch • Developer Discovery
+# GitSearch — Developer Discovery
 
-GitSearch is a distraction-free web dashboard designed for exploring GitHub talent, comparing developer profiles side-by-side, and curating your personal collection of inspiring creators. Built with editorial minimalism, massive negative space, and a smooth midnight violet theme[cite: 3, 4].
+A quiet, fast web app for discovering GitHub developers and repositories. Search any
+username or keyword, open the person behind an account, browse matching repositories,
+compare two developers side by side, and keep a local shortlist of the ones worth
+remembering. No sign-in, no tracking.
+
+![GitSearch home](GitSearch/assets/preview.png)
 
 ## Features
 
-- **Advanced Developer Search:** Look up any GitHub username to retrieve rich profile cards detailing bios, organizations, locations, and real-time core metrics like public repositories, followers, and following statistics[cite: 1, 2, 4].
-- **Interactive Repository Feed:** Explores up to 12 of a developer's most recently updated repositories with clean, custom-rendered statistical cards detailing star counts and primary languages.
-- **Side-by-Side Comparison:** Evaluate two developers simultaneously with a synchronized metric interface to analyze repository and follower traction side-by-side[cite: 1, 2, 4].
-- **Instant Bookmarking System:** Save your favorite developers to a curated local collection that updates seamlessly across views without page reloads[cite: 1, 2, 4].
-- **Global Trending Discovery:** Discover remarkable open-source talent dynamically curated from high-traction global repositories[cite: 1, 2, 4].
-- **Responsive Architecture:** Fully optimized across all screen sizes, from ultra-wide displays down to mobile devices[cite: 3, 4].
+- **Combined search.** One query returns both matching GitHub profiles and repositories
+  whose name or description matches.
+- **Profiles.** Avatar, bio, location, company, join date, follower and repository counts,
+  plus the most recently updated repositories.
+- **Repositories.** Name, owner, description, language, stars and forks, opening on GitHub.
+- **Side-by-side comparison.** Followers and public repository counts for two developers.
+- **Shortlist.** Bookmark developers; everything stays on this device.
+- **Trending.** Discover developers behind high-traction repositories.
+- **Resilient.** Works without the optional motion libraries, handles missing storage,
+  rate limits, 404s and network errors with clear messages and a retry action.
+- **Responsive.** Optimized from wide displays to phones.
 
-## Tech Stack
+![Search results](GitSearch/assets/results.png)
 
-- **Frontend Architecture:** Semantic HTML5[cite: 1, 4]
-- **Style Engine:** Modern CSS3 featuring custom properties, structural backdrop-filters, custom-tuned cubic-bezier animations, and responsive media queries[cite: 3, 4].
-- **Reactivity Engine:** Pure Vanilla JavaScript (ES6+) utilizing an encapsulated reactive State-Management architecture with centralized getters and setters.
-- **Data Source:** Public GitHub REST API
+## Tech stack
 
-## Project Structure
+- **Frontend:** Semantic HTML5
+- **Styles:** Modern CSS3 with custom properties and responsive media queries
+- **Logic:** Vanilla JavaScript (ES6+), reactive state management
+- **Data:** Public GitHub REST API
+- **Motion:** Optional GSAP and Lenis (smooth scrolling, entrance animations)
+
+## Project structure
+
+```text
+├── GitSearch/
+│   ├── index.html   # Application shell and views
+│   ├── style.css    # White, minimal design system
+│   ├── script.js    # State, API handlers and rendering
+│   └── assets/      # Screenshots used in this README
+└── README.md
+```
+
+## Run locally
 
 ```bash
-├── index.html   # Main application shell and view structure
-├── style.css    # Premium midnight violet theme and layout rules
-├── script.js    # Decoupled state manager, API handlers, and UI rendering
-└── README.md    # Documentation
+cd GitSearch
+python -m http.server 8123
+```
+
+Then open http://127.0.0.1:8123/index.html.
 
 ## License
+
 This project is open source and available under the MIT License.

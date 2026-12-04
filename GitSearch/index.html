@@ -2,387 +2,193 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta
-            name="viewport"
-            content="width=device-width, initial-scale=1.0"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-    <title>GitSearch • Developer Discovery</title>
+    <title>GitSearch — Find developers and projects</title>
 
-    <meta
-            name="description"
-            content="Discover developers, compare GitHub profiles, and curate your favorite talent."
-    />
+    <meta name="description"
+          content="Search GitHub profiles and repositories, compare developers, and keep a shortlist of the people worth remembering."/>
+    <meta name="theme-color" content="#FFFFFF"/>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237E1D2D'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FFFFFF'/%3E%3C/svg%3E">
 
     <!-- Fonts -->
-    <link
-            rel="preconnect"
-            href="https://fonts.googleapis.com"
-    >
-    <link
-            rel="preconnect"
-            href="https://fonts.gstatic.com"
-            crossorigin
-    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
 
-    <link
-            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-            rel="stylesheet"
-    >
+    <link rel="stylesheet" href="style.css?v=5">
 
-    <link rel="stylesheet" href="style.css">
-    <script defer src="script.js"></script>
+    <!-- Motion (optional: the app works without these) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+    <script defer src="script.js?v=5"></script>
 </head>
 <body>
 
-<div class="noise"></div>
+<div class="page" id="top">
 
-<div class="app">
+    <header class="topbar">
+        <a class="brand" href="#top" aria-label="GitSearch home">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-name">GitSearch</span>
+        </a>
 
-    <!-- Sidebar -->
-
-    <aside class="sidebar">
-
-        <div class="sidebar-top">
-
-            <div class="logo">
-
-                <div class="logo-circle"></div>
-
-                <div class="logo-content">
-
-                    <h2>GitSearch</h2>
-
-                
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <nav class="nav-menu">
-
-            <button
-                    class="nav-item active"
-                    data-view="search"
-            >
-                Search
+        <nav class="nav-menu" aria-label="Views">
+            <button class="nav-item active" data-view="search">Search</button>
+            <button class="nav-item" data-view="compare">Compare</button>
+            <button class="nav-item" data-view="bookmarks">
+                Saved
+                <span class="bookmark-count" id="bookmarkCount">0</span>
             </button>
-
-            <button
-                    class="nav-item"
-                    data-view="compare"
-            >
-                Compare
-            </button>
-
-            <button
-                    class="nav-item"
-                    data-view="bookmarks"
-            >
-                Bookmarks
-
-                <span
-                        class="bookmark-count"
-                        id="bookmarkCount"
-                >
-                    0
-                </span>
-
-            </button>
-
-            <button
-                    class="nav-item"
-                    data-view="trending"
-            >
-                Trending
-            </button>
-
+            <button class="nav-item" data-view="trending">Trending</button>
         </nav>
 
-    </aside>
+        <a class="pill-link" href="https://github.com" target="_blank" rel="noreferrer">
+            GitHub
+            <span aria-hidden="true">↗</span>
+        </a>
+    </header>
 
-    <!-- Main -->
+    <main class="main">
 
-    <main class="main-content">
+        <!-- ============================ Hero ============================ -->
 
-        <!-- Hero -->
+        <section class="hero">
+            <h1>Find the people and<br>projects worth knowing.</h1>
 
-        <header class="hero">
-
-            <div class="hero-badge">
-
-                Premium GitHub Discovery
-
-            </div>
-
-            <h1>
-
-                Discover remarkable developers.
-
-            </h1>
-
-            <p>
-
-                Explore talent, compare profiles, and curate your own collection
-                of inspiring developers.
-
+            <p class="hero-copy">
+                Search any GitHub username or keyword. GitSearch opens the person behind
+                an account and the repositories that match what you typed.
             </p>
 
-        </header>
-
-        <!-- Search -->
-
-        <section class="search-section">
-
-            <div class="search-card">
-
-                <div class="search-title">
-
-                    Search GitHub
-
-                </div>
-
-                <div class="search-subtitle">
-
-                    Find developers by username.
-
-                </div>
-
-                <div class="search-wrapper">
-
+            <div class="search-panel">
+                <div class="search-field">
+                    <span class="search-glyph" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                             stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="M16.5 16.5 21 21"/>
+                        </svg>
+                    </span>
+                    <label class="sr-only" for="searchInput">Search GitHub</label>
                     <input
                             id="searchInput"
                             class="search-input"
                             type="text"
-                            placeholder="Enter GitHub username"
+                            autocomplete="off"
+                            spellcheck="false"
+                            placeholder="Search a username, name or keyword"
                     >
-
-                    <button
-                            class="search-button"
-                    >
+                    <button class="search-button" type="button">
                         Search
+                        <span aria-hidden="true">→</span>
                     </button>
-
                 </div>
 
+                <div class="search-hint">
+                    <span>Try</span>
+                    <button class="chip" data-username="torvalds">torvalds</button>
+                    <button class="chip" data-username="sindresorhus">sindresorhus</button>
+                    <button class="chip" data-username="saif">saif</button>
+                    <button class="chip" data-username="react">react</button>
+                </div>
             </div>
-
         </section>
 
-        <!-- Loading -->
+        <!-- ============================ Loading ============================ -->
 
-        <section
-                class="loading-container hidden"
-                id="loadingContainer"
-        >
-
+        <section class="loading-container hidden" id="loadingContainer" aria-hidden="true">
             <div class="loading-card">
-
                 <div class="loading-avatar"></div>
-
                 <div class="loading-content">
-
                     <div class="loading-line large"></div>
-
                     <div class="loading-line"></div>
-
                     <div class="loading-line short"></div>
-
                 </div>
-
             </div>
-
         </section>
 
-        <!-- Views -->
+        <!-- ============================ Views ============================ -->
 
         <section class="views-container">
 
             <!-- Search -->
-
-            <div
-                    class="view active"
-                    id="searchView"
-            >
-
-                <div
-                        class="search-content"
-                        id="searchContent"
-                >
-
-                    <div class="empty-state">
-
-                        <h2>
-
-                            Start discovering
-
-                        </h2>
-
-                        <p>
-
-                            Search for a GitHub profile to begin.
-
-                        </p>
-
+            <div class="view active" id="searchView">
+                <div class="search-content" id="searchContent">
+                    <div class="start-grid">
+                        <div class="start-col">
+                            <h3>Profiles</h3>
+                            <p>Type a GitHub username to open the full profile, stats and recent work.</p>
+                        </div>
+                        <div class="start-col">
+                            <h3>Repositories</h3>
+                            <p>Any keyword also returns repositories whose name or description matches.</p>
+                        </div>
+                        <div class="start-col">
+                            <h3>Shortlist</h3>
+                            <p>Save the developers you want to come back to. Everything stays on this device.</p>
+                        </div>
                     </div>
-
                 </div>
-
             </div>
 
             <!-- Compare -->
-
-            <div
-                    class="view"
-                    id="compareView"
-            >
-
-                <div
-                        class="compare-setup"
-                        id="compareSetup"
-                >
-
+            <div class="view" id="compareView">
+                <div class="compare-setup" id="compareSetup">
                     <div class="compare-card">
-
-                        <div class="section-label">
-
-                            Side by Side
-
-                        </div>
-
-                        <h2>
-
-                            Compare developers
-
-                        </h2>
-
-                        <p>
-
-                            Evaluate two GitHub profiles in a beautiful,
-                            distraction-free layout.
-
+                        <h2>Compare two developers</h2>
+                        <p class="compare-copy">
+                            Followers, public repositories and output, side by side.
                         </p>
 
                         <div class="compare-inputs">
-
-                            <input
-                                    type="text"
-                                    id="compareUser1"
-                                    placeholder="Username One"
-                            >
-
-                            <div class="vs">
-
-                                VS
-
-                            </div>
-
-                            <input
-                                    type="text"
-                                    id="compareUser2"
-                                    placeholder="Username Two"
-                            >
-
+                            <input type="text" id="compareUser1" placeholder="First username"
+                                   autocomplete="off" spellcheck="false" aria-label="First username">
+                            <span class="vs">vs</span>
+                            <input type="text" id="compareUser2" placeholder="Second username"
+                                   autocomplete="off" spellcheck="false" aria-label="Second username">
                         </div>
 
-                        <button
-                                class="primary-btn"
-                                id="compareBtn"
-                        >
-
-                            Compare Profiles
-
-                        </button>
-
+                        <button class="btn" id="compareBtn">Compare profiles</button>
                     </div>
-
                 </div>
 
-                <div
-                        class="compare-results hidden"
-                        id="compareResults"
-                ></div>
-
+                <div class="compare-results hidden" id="compareResults"></div>
             </div>
 
             <!-- Bookmarks -->
-
-            <div
-                    class="view"
-                    id="bookmarksView"
-            >
-
-                <div
-                        class="bookmarks-container"
-                        id="bookmarksContainer"
-                >
-
+            <div class="view" id="bookmarksView">
+                <div class="bookmarks-container" id="bookmarksContainer">
                     <div class="empty-state">
-
-                        <h2>
-
-                            Your collection
-
-                        </h2>
-
-                        <p>
-
-                            Saved developers will appear here.
-
-                        </p>
-
+                        <h2>Nothing saved yet</h2>
+                        <p>Bookmarked developers will appear here.</p>
                     </div>
-
                 </div>
-
             </div>
 
             <!-- Trending -->
-
-            <div
-                    class="view"
-                    id="trendingView"
-            >
-
-                <div
-                        class="trending-container"
-                        id="trendingContainer"
-                >
-
+            <div class="view" id="trendingView">
+                <div class="trending-container" id="trendingContainer">
                     <div class="empty-state">
-
-                        <h2>
-
-                            Trending Developers
-
-                        </h2>
-
-                        <p>
-
-                            Loading remarkable developers...
-
-                        </p>
-
+                        <h2>Trending developers</h2>
+                        <p>Loading remarkable developers…</p>
                     </div>
-
                 </div>
-
             </div>
 
         </section>
+
+        <footer class="site-footer">
+            <span class="footer-brand">GitSearch</span>
+            <span class="footer-copy">Built on the public GitHub API. No sign-in, no tracking.</span>
+        </footer>
 
     </main>
 
 </div>
 
-<!-- Toast -->
-
-<div
-        class="toast-container"
-        id="toastContainer"
-></div>
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
 </body>
 </html>
